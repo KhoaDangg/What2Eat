@@ -1,5 +1,9 @@
 package com.example.comhcmuewhat2eat.model;
 
+/**
+ * [MVC - MODEL] Nghiệp vụ chia tiền nhóm (Mở rộng từ TipCalculator).
+ * Tính tiền tip, tổng hóa đơn, chia đều mỗi người (chặn số âm & số người < 1) và làm tròn lên bội số 1.000đ.
+ */
 public class BillSplitModel {
     private double billAmount;
     private double tipPercent;

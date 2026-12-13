@@ -10,6 +10,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+/**
+ * [MVC - MODEL] Quản lý lưu trữ bền vững bằng SharedPreferences (Mở rộng từ Mortgage).
+ * Lưu: Tên người dùng, Bộ lọc (ngân sách, bữa, vị, chay), Số lần mở hòm, Lịch sử 10 món, Món yêu thích và JSON Món quán ruột.
+ */
 public class UserPreferences {
     private static final String PREF_NAME = "what2eat_prefs";
     private static final String KEY_USER_NAME = "user_name";
@@ -95,6 +99,7 @@ public class UserPreferences {
         prefs.edit().remove(KEY_HISTORY).apply();
     }
 
+    // [MÓN QUÁN RUỘT - JSON] Đọc/lưu danh sách món tự thêm dưới dạng JSONArray trong SharedPreferences
     public List<Dish> getCustomDishes() {
         List<Dish> result = new ArrayList<>();
         String json = prefs.getString(KEY_CUSTOM_DISHES, "");

@@ -6,6 +6,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * [MVC - MODEL] Thực thể món ăn (Serializable để lưu/khôi phục trạng thái bảng 3×3 qua Bundle).
+ * Gồm tên, mô tả, giá (VNĐ), cờ chay, câu quip, imageId (hoặc CUSTOM_IMAGE_ID=-1), 5 bậc độ hiếm và thẻ bữa/khẩu vị.
+ */
 public class Dish implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -44,6 +48,7 @@ public class Dish implements Serializable {
         this.tastes = tastes != null ? tastes.clone() : new String[0];
     }
 
+    // [SỬA NHANH BẬC ĐỘ HIẾM] Đổi mốc giá (đơn vị nghìn đồng) phân loại 5 bậc độ hiếm tại đây
     private int computeRarity(int priceK) {
         if (priceK <= 45) return 0;
         if (priceK <= 70) return 1;

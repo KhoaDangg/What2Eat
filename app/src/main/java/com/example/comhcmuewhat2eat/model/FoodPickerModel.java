@@ -5,8 +5,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * [MVC - MODEL] Quản lý danh mục 53 món mặc định + món quán ruột, bộ lọc đa tiêu chí
+ * và toàn bộ trạng thái bàn chơi Lật ô 3×3 (ma trận grid[3][3], revealed[3][3], giới hạn lượt lật).
+ */
 public class FoodPickerModel {
     public static final int SIDE = 3;
+    // [SỬA NHANH LƯỢT LẬT 3x3] Đổi số lượt lật tối đa mỗi ván tại đây
     public static final int MAX_FLIPS = 2;
 
     private final Dish[][] grid;
@@ -209,6 +214,7 @@ public class FoodPickerModel {
         return Collections.unmodifiableList(catalog);
     }
 
+    // [BỘ LỌC ĐA TIÊU CHÍ] Lọc chính xác theo Giá tối đa, Chay, Bữa ăn và Khẩu vị
     public List<Dish> getStrictEligibleDishes(int maxPrice, boolean vegOnly, String mealType, String taste) {
         List<Dish> result = new ArrayList<>();
         for (Dish d : catalog) {

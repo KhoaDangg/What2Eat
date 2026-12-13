@@ -18,6 +18,10 @@ import com.example.comhcmuewhat2eat.model.Dish;
 import com.example.comhcmuewhat2eat.model.UserPreferences;
 import java.util.List;
 
+/**
+ * [MVC - VIEW HELPER] Hộp thoại CRUD quản lý & thêm mới "Món quán ruột" của người dùng.
+ * Lưu dữ liệu dạng JSON qua UserPreferences và tự động kích hoạt callback cập nhật hòm quay / bảng 3×3.
+ */
 public final class CustomDishDialog {
 
     private static final String[] MEAL_OPTIONS = {"Tất cả", "Sáng", "Trưa", "Tối", "Ăn vặt"};

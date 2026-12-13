@@ -13,6 +13,10 @@ import java.lang.ref.WeakReference;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+/**
+ * [MVC - MODEL / UTILITY] Tải và cắt ảnh từng món ăn từ 17 file WebP Sprite Sheet (assets/foods/).
+ * Tối ưu hiệu năng: giải mã bất đồng bộ trên ExecutorService + cache 2 tầng LruCache (tileCache & sheetCache).
+ */
 public class FoodImageLoader {
     private static final int MAX_MEMORY_KB = (int) (Runtime.getRuntime().maxMemory() / 1024);
     private static final int TILE_CACHE_KB = Math.max(4 * 1024, MAX_MEMORY_KB / 8);

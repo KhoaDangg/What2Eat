@@ -37,6 +37,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * [MVC - CONTROLLER] Màn hình Lật ô 3×3 bí ẩn (Mở rộng từ bài thực hành TicTacToe).
+ * Chức năng chính:
+ * - Sinh động lưới GridLayout 3×3 bằng Java từ ma trận Dish[3][3] & boolean[3][3]
+ * - Hiệu ứng lật thẻ 3D rotationY, giới hạn MAX_FLIPS lượt/ván, chạm lại ô đã mở để xem chi tiết
+ * - Lưu/khôi phục trạng thái bàn chơi khi xoay màn hình (onSaveInstanceState) + Toolbar Menu (menu_food_grid.xml)
+ */
 public class FoodGridActivity extends AppCompatActivity {
 
     private static final String STATE_BOARD_DISHES = "state_board_dishes";
@@ -139,6 +146,7 @@ public class FoodGridActivity extends AppCompatActivity {
         return true;
     }
 
+    // [GIỮ TRẠNG THÁI XOAY MÀN HÌNH] Lưu ma trận 9 món và trạng thái đã lật vào Bundle
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
@@ -217,6 +225,7 @@ public class FoodGridActivity extends AppCompatActivity {
         renderBoardViews(animateShuffle);
     }
 
+    // [TẠO LƯỚI 3x3 BẰNG JAVA] Sinh 9 thẻ két bí ẩn vào GridLayout (chuẩn TicTacToe)
     private void renderBoardViews(boolean animateShuffle) {
         gridLayout.removeAllViews();
         cardViews = new LinearLayout[FoodPickerModel.SIDE][FoodPickerModel.SIDE];
@@ -322,6 +331,7 @@ public class FoodGridActivity extends AppCompatActivity {
         return card;
     }
 
+    // [XỬ LÝ CHẠM Ô & LẬT 3D] Bấm lại ô đã mở -> xem chi tiết; bấm ô mới -> chạy 2 ObjectAnimator rotationY
     private void onCellClicked(int row, int col) {
         if (isAnimating) return;
 

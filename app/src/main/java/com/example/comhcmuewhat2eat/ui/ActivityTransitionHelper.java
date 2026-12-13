@@ -5,6 +5,9 @@ import android.content.Intent;
 import android.os.Build;
 import com.example.comhcmuewhat2eat.R;
 
+/**
+ * [MVC - VIEW HELPER] Hiệu ứng chuyển màn hình trượt trái/phải khi mở và đóng các Activity (chuẩn Mortgage).
+ */
 public final class ActivityTransitionHelper {
 
     private ActivityTransitionHelper() {}

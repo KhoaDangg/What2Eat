@@ -12,6 +12,12 @@ import com.example.comhcmuewhat2eat.model.UserPreferences;
 import com.example.comhcmuewhat2eat.ui.ActivityTransitionHelper;
 import com.example.comhcmuewhat2eat.ui.UiInsetsHelper;
 
+/**
+ * [MVC - CONTROLLER] Màn hình Cài đặt bộ lọc khẩu vị & ngân sách (Mở rộng từ bài thực hành Mortgage).
+ * Chức năng chính:
+ * - Nhập tên hiển thị, ngân sách tối đa, chọn Bữa ăn & Khẩu vị bằng RadioGroup
+ * - Lưu bền vững vào SharedPreferences (UserPreferences) và tự đồng bộ khi quay về MainActivity / FoodGridActivity
+ */
 public class FilterActivity extends AppCompatActivity {
 
     private UserPreferences userPrefs;
@@ -77,6 +83,7 @@ public class FilterActivity extends AppCompatActivity {
         return "Tất cả";
     }
 
+    // [LƯU CÀI ĐẶT] Kiểm tra ngân sách hợp lệ (> 0) rồi lưu vào SharedPreferences và đóng màn hình trượt
     private void savePreferences() {
         String name = etUserName.getText().toString();
         String mealType = getSelectedRadioText(rgMealType);

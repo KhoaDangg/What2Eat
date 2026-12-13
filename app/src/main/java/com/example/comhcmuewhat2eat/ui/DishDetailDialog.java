@@ -22,6 +22,10 @@ import com.example.comhcmuewhat2eat.model.FoodImageLoader;
 import com.example.comhcmuewhat2eat.model.UserPreferences;
 import java.util.Locale;
 
+/**
+ * [MVC - VIEW HELPER] Hộp thoại hiển thị chi tiết món ăn dùng chung cho MainActivity và FoodGridActivity.
+ * Gồm ảnh món ăn, bậc độ hiếm, câu quip, nút lưu yêu thích và Implicit Intent mở Google Maps tìm quán gần đây.
+ */
 public final class DishDetailDialog {
 
     private DishDetailDialog() {}

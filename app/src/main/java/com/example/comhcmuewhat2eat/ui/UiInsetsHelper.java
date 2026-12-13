@@ -9,6 +9,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+/**
+ * [MVC - VIEW HELPER] Xử lý Edge-to-Edge cho Android 15+ (targetSdk = 37).
+ * Đảm bảo thanh trạng thái/điều hướng nền tối và tự đệm padding để không che nội dung trên mọi màn hình.
+ */
 public final class UiInsetsHelper {
     private static final int DARK_BAR_COLOR = Color.parseColor("#0F141C");
 

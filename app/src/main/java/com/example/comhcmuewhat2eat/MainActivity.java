@@ -44,6 +44,13 @@ import java.util.Locale;
 import java.util.Random;
 import java.util.Set;
 
+/**
+ * [MVC - CONTROLLER] Màn hình chính của ứng dụng What2Eat.
+ * Chức năng chính:
+ * - Quay hòm chọn món kiểu Case Opening (40 thẻ, ObjectAnimator 3.6s)
+ * - Đồng bộ bộ lọc ngân sách / chay / bữa ăn / khẩu vị từ UserPreferences
+ * - Toolbar Options Menu (menu_main.xml): Bộ lọc, Yêu thích, Quán ruột, Lật ô 3x3, Chia tiền, Lịch sử, Giới thiệu
+ */
 public class MainActivity extends AppCompatActivity {
 
     private UserPreferences userPrefs;
@@ -178,6 +185,7 @@ public class MainActivity extends AppCompatActivity {
         refreshPoolAndPreview(false);
     }
 
+    // [LỌC MÓN] Đồng bộ món quán ruột + lọc theo ngân sách/chay/bữa/khẩu vị rồi dựng lại băng chuyền
     private void refreshPoolAndPreview(boolean saveToPrefs) {
         int pos = spBudget.getSelectedItemPosition();
         if (pos < 0 || pos >= activeBudgetValues.size()) return;
@@ -290,6 +298,7 @@ public class MainActivity extends AppCompatActivity {
         return card;
     }
 
+    // [QUAY HÒM - CASE OPENING] Chọn trước winner ở WINNER_INDEX=32, cuộn ObjectAnimator 3600ms (sửa nhanh tốc độ tại setDuration)
     private void spinCase() {
         if (isSpinning || eligiblePool.isEmpty()) return;
         isSpinning = true;
@@ -341,6 +350,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    // [VÒNG ĐỜI] Tự nạp lại cài đặt khi quay về từ FilterActivity (chuẩn Mortgage)
     @Override
     protected void onResume() {
         super.onResume();
@@ -348,6 +358,7 @@ public class MainActivity extends AppCompatActivity {
         syncControlsFromPrefs();
     }
 
+    // [AN TOÀN VÒNG ĐỜI] Hủy animator đang chạy để tránh crash BadTokenException khi thoát giữa chừng
     @Override
     protected void onDestroy() {
         if (currentSpinAnimator != null) {
@@ -368,6 +379,7 @@ public class MainActivity extends AppCompatActivity {
         return Math.round(dp * getResources().getDisplayMetrics().density);
     }
 
+    // [TOOLBAR OPTIONS MENU] Nạp menu_main.xml và điều hướng toàn bộ chức năng
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);

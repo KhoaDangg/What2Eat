@@ -15,6 +15,12 @@ import com.example.comhcmuewhat2eat.ui.ActivityTransitionHelper;
 import com.example.comhcmuewhat2eat.ui.UiInsetsHelper;
 import java.util.Locale;
 
+/**
+ * [MVC - CONTROLLER] Màn hình Chia tiền nhóm ăn (Mở rộng từ bài thực hành TipCalculator).
+ * Chức năng chính:
+ * - Gắn TextWatcher tính realtime tiền tip, tổng thanh toán & tiền mỗi người trả qua BillSplitModel
+ * - Mở rộng: 4 nút chọn nhanh % tip (TIP_PRESETS), nút -/+ tăng giảm số người và làm tròn lên 1.000đ
+ */
 public class BillSplitActivity extends AppCompatActivity {
 
     private BillSplitModel billModel;
@@ -26,6 +32,7 @@ public class BillSplitActivity extends AppCompatActivity {
     private TextView tvTotalAmount;
     private TextView tvPerPersonAmount;
     private Button[] tipPresetButtons;
+    // [SỬA NHANH MỨC TIP] Đổi các mốc phần trăm tip chọn nhanh tại đây
     private static final int[] TIP_PRESETS = {0, 5, 10, 15};
 
     @Override
@@ -105,6 +112,7 @@ public class BillSplitActivity extends AppCompatActivity {
         etPeopleCount.setSelection(etPeopleCount.getText().length());
     }
 
+    // [TÍNH REALTIME] Đọc input an toàn, gọi BillSplitModel tính toán và hiển thị định dạng VNĐ
     private void calculateAndDisplay() {
         double bill = parseDoubleSafe(etBillAmount.getText().toString(), 0);
         double tip = parseDoubleSafe(etTipPercent.getText().toString(), 0);
