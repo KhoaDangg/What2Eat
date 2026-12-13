@@ -1,0 +1,24 @@
+<resources>
+    <style name="Theme.What2Eat" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/accent_gold</item>
+        <item name="colorPrimaryDark">@color/bg_dark</item>
+        <item name="colorAccent">@color/accent_gold</item>
+        <item name="alertDialogTheme">@style/Theme.What2Eat.Dialog</item>
+        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:navigationBarColor">@color/bg_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.What2Eat.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="colorAccent">@color/accent_gold</item>
+        <item name="android:windowBackground">@drawable/bg_dialog_dark</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+    </style>
+
+    <style name="Theme.What2Eat.Toolbar" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+        <item name="android:textColorPrimary">@color/accent_gold</item>
+        <item name="colorControlNormal">@color/accent_gold</item>
+    </style>
+</resources>

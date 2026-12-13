@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/bg_surface"
+        android:elevation="4dp"
+        app:theme="@style/Theme.What2Eat.Toolbar"
+        app:title="@string/app_name"
+        app:titleTextColor="@color/accent_gold" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Tiêu đề & Thông tin phiên -->
+            <TextView
+                android:id="@+id/tvGreeting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Trưa nay ăn gì?"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#F8FAFC" />
+
+            <TextView
+                android:id="@+id/tvSpinCounter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Bạn đã mở 0 hòm"
+                android:textSize="13sp"
+                android:textColor="#94A3B8" />
+
+            <TextView
+                android:id="@+id/tvLastChoice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="14dp"
+                android:text="Lựa chọn gần nhất: Chưa có"
+                android:textSize="13sp"
+                android:textColor="#E4AE39" />
+
+            <!-- BĂNG CHUYỀN MỞ HÒM CS:GO -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="184dp"
+                android:background="@drawable/bg_card"
+                android:padding="4dp"
+                android:layout_marginBottom="16dp">
+
+                <HorizontalScrollView
+                    android:id="@+id/hsvReel"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/llReelTrack"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical" />
+                </HorizontalScrollView>
+
+                <!-- Vạch kim chỉ màu vàng ở chính giữa -->
+                <View
+                    android:layout_width="3dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center_horizontal"
+                    android:background="#E4AE39" />
+            </FrameLayout>
+
+            <!-- THANH ĐIỀU KHIỂN (Ngân sách + Chỉ món chay + Nút Mở Hòm) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="14dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginEnd="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="NGÂN SÁCH"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:textColor="#94A3B8"
+                            android:layout_marginBottom="4dp" />
+
+                        <Spinner
+                            android:id="@+id/spBudget"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_input" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="CHỈ MÓN CHAY"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:textColor="#4ADE80"
+                            android:layout_marginBottom="4dp" />
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/swVegOnly"
+                            android:layout_width="wrap_content"
+                            android:layout_height="44dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnOpenCase"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_banner"
+                    android:text="MỞ HÒM NGAY"
+                    android:textColor="#0F141C"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPoolSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:text="Bên trong hòm hiện có 53 món phù hợp"
+                    android:textSize="12sp"
+                    android:textColor="#94A3B8" />
+            </LinearLayout>
+
+            <!-- CHÚ THÍCH 5 BẬC ĐỘ HIẾM -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● Bình dân  " android:textSize="11sp" android:textColor="#4B69FF" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● Phổ biến  " android:textSize="11sp" android:textColor="#8847FF" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● Nâng cấp  " android:textSize="11sp" android:textColor="#D32CE6" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● Sang xịn  " android:textSize="11sp" android:textColor="#EB4B4B" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● Huyền thoại" android:textSize="11sp" android:textColor="#E4AE39" />
+            </LinearLayout>
+
+            <!-- CÁC CHỨC NĂNG MVC MỞ RỘNG -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="10dp">
+
+                <Button
+                    android:id="@+id/btnOpenGrid"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_card"
+                    android:text="Lật ô 3×3"
+                    android:textAllCaps="false"
+                    android:textColor="#E4AE39"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnOpenBill"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_card"
+                    android:text="Chia tiền nhóm"
+                    android:textAllCaps="false"
+                    android:textColor="#34D399"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnOpenFilter"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_card"
+                    android:text="Bộ lọc chi tiết"
+                    android:textAllCaps="false"
+                    android:textColor="#CBD5E1" />
+
+                <Button
+                    android:id="@+id/btnShowFavorites"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_card"
+                    android:text="Món yêu thích"
+                    android:textAllCaps="false"
+                    android:textColor="#CBD5E1" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnCustomDishes"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_card"
+                android:text="+ Món quán ruột của bạn"
+                android:textAllCaps="false"
+                android:textColor="@color/accent_gold"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

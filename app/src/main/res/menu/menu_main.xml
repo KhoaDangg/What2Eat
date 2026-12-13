@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_filter"
+        android:icon="@drawable/ic_menu_filter"
+        android:title="@string/menu_filter"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_favorites"
+        android:icon="@drawable/ic_menu_favorites"
+        android:title="@string/menu_favorites"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_custom_dishes"
+        android:title="@string/menu_custom_dishes"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_grid"
+        android:title="@string/menu_food_grid"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_bill"
+        android:title="@string/menu_bill_split"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_history"
+        android:title="@string/menu_history"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_reset_filter"
+        android:title="@string/menu_reset_filter"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_about"
+        android:title="@string/menu_about"
+        app:showAsAction="never" />
+
+</menu>

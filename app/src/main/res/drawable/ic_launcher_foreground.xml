@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Vòng viền vàng tinh tế -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,54m-31,0a31,31 0,1 1,62 0a31,31 0,1 1,-62 0"
+        android:strokeWidth="2.2"
+        android:strokeColor="#66E4AE39" />
+
+    <!-- Đôi đũa chéo lên phía trên phải -->
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M52,54L74,31.5c0.9,-0.9 2.3,-0.9 3.1,0c0.8,0.8 0.8,2.2 -0.1,3.1L56,55.5z" />
+    <path
+        android:fillColor="#E4AE39"
+        android:pathData="M58.5,55L77.5,39c1,-0.8 2.4,-0.7 3.1,0.3c0.7,0.9 0.6,2.2 -0.3,3L62,56.5z" />
+
+    <!-- Hơi nóng bay lên -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M41,44c-1.8,-2.5 1.8,-5.5 0,-8"
+        android:strokeWidth="2.4"
+        android:strokeColor="#FDE68A"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M49,42c-1.8,-2.8 1.8,-6 0,-8.8"
+        android:strokeWidth="2.4"
+        android:strokeColor="#F59E0B"
+        android:strokeLineCap="round" />
+
+    <!-- Thân tô ăn màu vàng ánh kim -->
+    <path android:pathData="M31,54h46c0,12.5 -9.4,21.5 -23,21.5S31,66.5 31,54z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="77"
+                android:endY="75"
+                android:startX="31"
+                android:startY="54"
+                android:type="linear">
+                <item
+                    android:color="#FBBF24"
+                    android:offset="0.0" />
+                <item
+                    android:color="#D97706"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Viền miệng tô -->
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M29,51.5h50c1.1,0 2,0.9 2,2v1c0,1.1 -0.9,2 -2,2H29c-1.1,0 -2,-0.9 -2,-2v-1C27,52.4 27.9,51.5 29,51.5z" />
+
+    <!-- Đế tô -->
+    <path
+        android:fillColor="#B45309"
+        android:pathData="M44,74h20c1.1,0 2,0.9 2,2v1.5c0,1.1 -0.9,2 -2,2H44c-1.1,0 -2,-0.9 -2,-2V76C42,74.9 42.9,74 44,74z" />
+
+    <!-- Điểm sáng trang trí (dấu chấm hỏi mini / ánh sao) -->
+    <path
+        android:fillColor="#FFFBEB"
+        android:pathData="M38,60.5c1.5,4.2 5.2,7.2 10.5,8.2"
+        android:strokeWidth="2.2"
+        android:strokeColor="#99FFFBEB"
+        android:strokeLineCap="round" />
+</vector>

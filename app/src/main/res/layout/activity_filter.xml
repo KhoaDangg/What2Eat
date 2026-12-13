@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/filterRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarFilter"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/bg_surface"
+        android:elevation="4dp"
+        app:theme="@style/Theme.What2Eat.Toolbar"
+        app:title="@string/title_filter"
+        app:titleTextColor="@color/accent_gold" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cài đặt khẩu vị &amp; Ngân sách"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Thẻ thông tin cá nhân & ngân sách -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="16dp"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TÊN CỦA BẠN"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_muted"
+                    android:layout_marginBottom="6dp" />
+
+                <EditText
+                    android:id="@+id/etUserName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_input"
+                    android:hint="Nhập tên (vd: Khoa)"
+                    android:textColor="#0F141C"
+                    android:textColorHint="#64748B"
+                    android:inputType="textPersonName"
+                    android:layout_marginBottom="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="NGÂN SÁCH TỐI ĐA MỖI MÓN (VNĐ)"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_muted"
+                    android:layout_marginBottom="6dp" />
+
+                <EditText
+                    android:id="@+id/etMaxPrice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_input"
+                    android:hint="Ví dụ: 60000"
+                    android:textColor="#0F141C"
+                    android:textColorHint="#64748B"
+                    android:inputType="number" />
+            </LinearLayout>
+
+            <!-- Thẻ chọn bữa ăn -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="16dp"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CHỌN BỮA ĂN"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_muted"
+                    android:layout_marginBottom="6dp" />
+
+                <RadioGroup
+                    android:id="@+id/rgMealType"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <RadioButton android:id="@+id/rbMealAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tất cả" android:textColor="@color/text_primary" android:buttonTint="@color/accent_gold" android:checked="true" />
+                    <RadioButton android:id="@+id/rbMealSang" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sáng" android:textColor="@color/text_primary" android:buttonTint="@color/accent_gold" />
+                    <RadioButton android:id="@+id/rbMealTrua" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Trưa" android:textColor="@color/text_primary" android:buttonTint="@color/accent_gold" />
+                    <RadioButton android:id="@+id/rbMealToi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tối" android:textColor="@color/text_primary" android:buttonTint="@color/accent_gold" />
+                    <RadioButton android:id="@+id/rbMealAnVat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ăn vặt" android:textColor="@color/text_primary" android:buttonTint="@color/accent_gold" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <!-- Thẻ chọn khẩu vị -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="16dp"
+                android:layout_marginBottom="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CHỌN KHẨU VỊ"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_muted"
+                    android:layout_marginBottom="6dp" />
+
+                <RadioGroup
+                    android:id="@+id/rgTaste"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <RadioButton android:id="@+id/rbTasteAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tất cả" android:textColor="@color/text_primary" android:buttonTint="@color/accent_gold" android:checked="true" />
+                    <RadioButton android:id="@+id/rbTasteMan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mặn" android:textColor="@color/text_primary" android:buttonTint="@color/accent_gold" />
+                    <RadioButton android:id="@+id/rbTasteCay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cay" android:textColor="@color/text_primary" android:buttonTint="@color/accent_gold" />
+                    <RadioButton android:id="@+id/rbTasteNuoc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nước" android:textColor="@color/text_primary" android:buttonTint="@color/accent_gold" />
+                    <RadioButton android:id="@+id/rbTasteKho" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Khô" android:textColor="@color/text_primary" android:buttonTint="@color/accent_gold" />
+                    <RadioButton android:id="@+id/rbTasteNgot" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ngọt" android:textColor="@color/text_primary" android:buttonTint="@color/accent_gold" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnSaveFilter"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_banner"
+                android:text="LƯU CÀI ĐẶT"
+                android:textColor="@color/bg_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

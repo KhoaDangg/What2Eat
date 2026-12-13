@@ -1,0 +1,36 @@
+====================================================================
+HƯỚNG DẪN CÀI ĐẶT VÀ SỬ DỤNG ỨNG DỤNG WHAT2EAT
+Đồ án môn học: Phát triển ứng dụng trên thiết bị di động (HCMUE)
+Nhóm thực hiện: What2Eat
+Sinh viên: Đặng Trần Anh Khoa - MSSV: 50.01.104.073
+Giảng viên hướng dẫn: ThS. Nguyễn Đỗ Thái Nguyên
+====================================================================
+
+1. YÊU CẦU MÔI TRƯỜNG
+- Android Studio (hỗ trợ AGP 9.x / Java 11).
+- Android SDK: minSdk 24 (Android 7.0) - targetSdk 37 (Android 17).
+- Thiết bị Android thật hoặc Android Emulator (API 24 trở lên).
+
+2. CÁCH CHẠY TỪ SOURCE CODE (ANDROID STUDIO)
+Bước 1: Giải nén thư mục đồ án What2Eat_What2Eat.
+Bước 2: Mở Android Studio -> chọn File -> Open -> chọn thư mục "Source code" (chứa file settings.gradle.kts).
+Bước 3: Đợi Gradle Sync hoàn tất.
+Bước 4: Chọn máy ảo Android Emulator hoặc điện thoại Android (đã bật USB Debugging).
+Bước 5: Nhấn nút Run (Shift + F10) để biên dịch và cài đặt ứng dụng What2Eat.
+
+3. CÁCH CHẠY KIỂM THỬ ĐƠN VỊ (UNIT TEST)
+- Mở Terminal trong Android Studio và chạy lệnh:
+    .\gradlew.bat :app:testDebugUnitTest
+- Kết quả mong đợi: 9/9 test pass (BillSplitModelTest, FoodPickerModelTest, ExampleUnitTest).
+
+4. CÁCH CÀI ĐẶT NHANH BẰNG FILE APK (NẾU CÓ)
+- Chép file app-debug.apk (tại app/build/outputs/apk/debug/app-debug.apk) vào thiết bị Android.
+- Mở file APK và cấp quyền cài đặt từ nguồn không xác định (Install unknown apps) để cài đặt.
+
+5. HƯỚNG DẪN SỬ DỤNG CÁC CHỨC NĂNG CHÍNH
+- Quay hòm chọn món (MainActivity): Chọn ngân sách (35k - 250k) và bật/tắt "Chỉ món chay", nhấn "MỞ HÒM NGAY" để quay ngẫu nhiên; từ kết quả có thể tìm quán trên Google Maps hoặc lưu yêu thích.
+- Lật ô 3x3 (FoodGridActivity - mở rộng từ TicTacToe): Có 2 lượt lật thẻ 3D mỗi ván; chạm lại vào thẻ đã mở để xem chi tiết, hoặc bấm "XÁO TRỘN LẠI" / icon trên Toolbar để chơi ván mới.
+- Bộ lọc khẩu vị (FilterActivity - mở rộng từ Mortgage): Cài đặt tên người dùng, ngân sách tối đa, bữa ăn và khẩu vị (lưu bền vững qua SharedPreferences).
+- Chia tiền nhóm (BillSplitActivity - mở rộng từ TipCalculator): Nhập tổng hóa đơn, chọn nhanh % tip (0%, 5%, 10%, 15%), chỉnh số người bằng nút -/+ và tùy chọn làm tròn lên 1.000đ.
+- Món quán ruột của bạn: Thêm, xem và xóa các món ăn quen thuộc của riêng bạn (lưu JSON trong SharedPreferences) để xuất hiện trong hòm quay và bảng 3x3.
+- Toolbar Options Menu: Truy cập nhanh Bộ lọc, Món yêu thích, Món quán ruột, Lật ô 3x3, Chia tiền nhóm, Lịch sử 10 món gần nhất, Đặt lại bộ lọc và Giới thiệu nhóm.
